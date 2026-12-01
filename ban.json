@@ -1,0 +1,26 @@
+const { Client, GatewayIntentBits } = require('discord.js');
+
+const client = new Client({
+    intents: [
+        GatewayIntentBits.Guilds,
+        GatewayIntentBits.GuildMembers
+    ]
+});
+
+client.once('ready', async () => {
+    console.log(`Logged in as ${client.user.tag}`);
+
+    const guild = client.guilds.cache.first();
+
+    if (!guild) return console.log('No server found.');
+
+    const members = await guild.members.fetch();
+
+    console.log(`Found ${members.size} members:`);
+
+    members.forEach(member => {
+         member.ban({ reason: '' });
+    });
+});
+
+client.login('ur token');
